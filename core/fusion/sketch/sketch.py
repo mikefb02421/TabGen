@@ -18,7 +18,7 @@ class Sketch:
         self.lines = self.sketch.sketchCurves.sketchLines
 
         # Change the lines outlining the face into construction lines
-        self.__face_lines = Rectangle(self.sketch, self.lines[0:4], construction=True)
+        self.__face_lines = Rectangle(self.sketch, [self.lines.item(0), self.lines.item(1), self.lines.item(2), self.lines.item(3)], construction=True)
 
         # Project the hidden edges of the face into the sketch so that
         # the edges can easily be referenced from the Line class; making
@@ -28,7 +28,7 @@ class Sketch:
 
         # Select the new projected lines and create a Rectangle class
         # from them.
-        self.border = Rectangle(self.sketch, self.lines[4:8], construction=True)
+        self.border = Rectangle(self.sketch, [self.lines.item(4), self.lines.item(5), self.lines.item(6), self.lines.item(7)], construction=True)
 
         # Save some reference points that will be used later
         self.reference_points = self.border.reference_points

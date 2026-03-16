@@ -31,7 +31,7 @@ def create_sketch_border(sketch):
     # Create a border object from the projected edges
     # and make them construction lines to prevent unneeded
     # profiles in the sketch
-    border = fusion.Rectangle(lines[4:8])
+    border = fusion.Rectangle([lines.item(4), lines.item(5), lines.item(6), lines.item(7)])
     # border.make_construction()
     return border
 

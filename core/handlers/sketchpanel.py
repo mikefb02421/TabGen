@@ -50,7 +50,7 @@ class ExecuteHandler(CommandEventHandler):
             # self.ui.messageBox('\n'.join(coordinates))
             self.ui.messageBox('Testing')
             lines = sketch.sketchCurves.sketchLines
-            border = fusion.Rectangle(lines[0:4])
+            border = fusion.Rectangle([lines.item(0), lines.item(1), lines.item(2), lines.item(3)])
             # for line in lines:
             #     start = line.startSketchPoint.geometry
             #     end = line.endSketchPoint.geometry
